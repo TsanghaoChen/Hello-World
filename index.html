@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Daily Reminders</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel summary-panel" aria-labelledby="today-title">
+        <div>
+          <p class="eyebrow" id="date-label"></p>
+          <h1 id="today-title">Daily Reminders</h1>
+        </div>
+        <div class="progress-wrap" aria-label="Daily progress">
+          <div class="progress-copy">
+            <span id="progress-count">0 of 0 done</span>
+            <strong id="progress-percent">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <form class="panel reminder-form" id="reminder-form">
+          <h2>Add reminder</h2>
+          <label>
+            <span>What do you need to do?</span>
+            <input id="title-input" name="title" type="text" maxlength="80" placeholder="Drink water, study German, call home" required>
+          </label>
+          <div class="form-row">
+            <label>
+              <span>Time</span>
+              <input id="time-input" name="time" type="time" required>
+            </label>
+            <label>
+              <span>Priority</span>
+              <select id="priority-input" name="priority">
+                <option value="normal">Normal</option>
+                <option value="high">High</option>
+                <option value="low">Low</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            <span>Notes</span>
+            <textarea id="notes-input" name="notes" rows="3" maxlength="180" placeholder="Optional detail"></textarea>
+          </label>
+          <button class="primary-button" type="submit">Add reminder</button>
+        </form>
+
+        <section class="panel list-panel" aria-labelledby="list-title">
+          <div class="list-header">
+            <div>
+              <h2 id="list-title">Today</h2>
+              <p id="list-subtitle">Your reminders reset every day.</p>
+            </div>
+            <button class="ghost-button" id="notify-button" type="button">Enable notifications</button>
+          </div>
+          <div class="filters" role="tablist" aria-label="Reminder filters">
+            <button class="filter active" type="button" data-filter="all">All</button>
+            <button class="filter" type="button" data-filter="open">Open</button>
+            <button class="filter" type="button" data-filter="done">Done</button>
+          </div>
+          <ul class="reminder-list" id="reminder-list"></ul>
+          <p class="empty-state" id="empty-state">No reminders yet. Add your first one to start planning the day.</p>
+        </section>
+      </section>
+    </main>
+
+    <template id="reminder-template">
+      <li class="reminder-item">
+        <button class="check-button" type="button" aria-label="Mark complete"></button>
+        <div class="reminder-content">
+          <div class="reminder-topline">
+            <strong class="reminder-title"></strong>
+            <span class="priority-pill"></span>
+          </div>
+          <p class="reminder-notes"></p>
+          <span class="reminder-time"></span>
+        </div>
+        <button class="delete-button" type="button" aria-label="Delete reminder">Delete</button>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
